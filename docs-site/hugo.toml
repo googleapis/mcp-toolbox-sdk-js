@@ -17,6 +17,9 @@ title = "MCP Toolbox JS API"
     version = "v1.2.1"
     url = "/core/v1.2.1/"
   [[params.versions.core]]
+    version = "v1.2.0"
+    url = "/core/v1.2.0/"
+  [[params.versions.core]]
     version = "v1.1.0"
     url = "/core/v1.1.0/"
   [[params.versions.core]]
@@ -37,6 +40,9 @@ title = "MCP Toolbox JS API"
   [[params.versions.adk]]
     version = "v1.3.0"
     url = "/adk/v1.3.0/"
+  [[params.versions.adk]]
+    version = "v1.2.0"
+    url = "/adk/v1.2.0/"
   [[params.versions.adk]]
     version = "v1.1.0"
     url = "/adk/v1.1.0/"

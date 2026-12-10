@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0](https://github.com/googleapis/mcp-toolbox-sdk-js/compare/adk-v1.2.0...adk-v1.3.0) (2026-12-10)
+
+
+### Features
+
+* **adk:** widen @google/adk and @google/genai dependency ranges ([#503](https://github.com/googleapis/mcp-toolbox-sdk-js/issues/503)) ([b917e42](https://github.com/googleapis/mcp-toolbox-sdk-js/commit/b917e422e26498b859ea217d27a06cdf58c2d60c))
+
+
 ## [1.2.0](https://github.com/googleapis/mcp-toolbox-sdk-js/compare/adk-v1.1.0...adk-v1.2.0) (2026-09-01)
 
 

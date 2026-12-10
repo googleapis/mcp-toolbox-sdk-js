@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.1](https://github.com/googleapis/mcp-toolbox-sdk-js/compare/adk-v1.3.0...adk-v1.3.1) (2026-12-10)
+
+
+### Miscellaneous Chores
+
+* **deps:** update mcp toolbox server version in integration tests to v1.19.0 ([#495](https://github.com/googleapis/mcp-toolbox-sdk-js/issues/495)) ([9f48642](https://github.com/googleapis/mcp-toolbox-sdk-js/commit/9f48642e0ffe614a2c101f957c1aae893cfee2e1))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @toolbox-sdk/core bumped from ^1.2.1 to ^1.2.2
+
 ## [1.3.0](https://github.com/googleapis/mcp-toolbox-sdk-js/compare/adk-v1.2.0...adk-v1.3.0) (2026-12-10)
 
 

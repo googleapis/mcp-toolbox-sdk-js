@@ -17,8 +17,8 @@
   },
   packageRules: [
     {
-      description: "Bump only the locked version of @google/adk; leave the declared range untouched",
-      matchPackageNames: ["@google/adk"],
+      description: "Bump only the locked versions of @google/adk and @google/genai; leave declared ranges untouched",
+      matchPackageNames: ["@google/adk", "@google/genai"],
       rangeStrategy: "update-lockfile",
     },
     {

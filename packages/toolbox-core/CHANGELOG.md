@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.1](https://github.com/googleapis/mcp-toolbox-sdk-js/compare/core-v1.2.0...core-v1.2.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **core:** disable HTTP redirects and encode toolset name in URL path ([#501](https://github.com/googleapis/mcp-toolbox-sdk-js/issues/501)) ([52d5624](https://github.com/googleapis/mcp-toolbox-sdk-js/commit/52d56243fcc9f8abc222ca4e8406c690ee9b287e))
+
+
 ## [1.2.0](https://github.com/googleapis/mcp-toolbox-sdk-js/compare/core-v1.1.0...core-v1.2.0) (2026-09-01)
 
 

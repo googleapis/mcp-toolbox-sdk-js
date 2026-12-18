@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.2](https://github.com/googleapis/mcp-toolbox-sdk-js/compare/core-v1.2.1...core-v1.2.2) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **deps:** update mcp toolbox server version in integration tests to v1.19.0 ([#495](https://github.com/googleapis/mcp-toolbox-sdk-js/issues/495)) ([9f48642](https://github.com/googleapis/mcp-toolbox-sdk-js/commit/9f48642e0ffe614a2c101f957c1aae893cfee2e1))
+* **deps:** update mcp toolbox server version in integration tests to v1.20.0 ([#510](https://github.com/googleapis/mcp-toolbox-sdk-js/issues/510)) ([d5f0635](https://github.com/googleapis/mcp-toolbox-sdk-js/commit/d5f0635d1fac7d3dfc59622c743c93223aaaebc9))
+* **deps:** update mcp toolbox server version in integration tests to v1.21.0 ([#512](https://github.com/googleapis/mcp-toolbox-sdk-js/issues/512)) ([e179fe5](https://github.com/googleapis/mcp-toolbox-sdk-js/commit/e179fe50ef71f0743950c79940906cf5b550f4a0))
+
 ## [1.2.1](https://github.com/googleapis/mcp-toolbox-sdk-js/compare/core-v1.2.0...core-v1.2.1) (2026-12-08)
 
 

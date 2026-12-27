@@ -201,6 +201,10 @@ function buildZodShapeFromParam(param: ParameterSchema): ZodTypeAny {
   if (param.default !== undefined) {
     schema = schema.default(param.default);
   }
+  if (param.description) {
+    // Applied last because zod v4 wrappers don't inherit descriptions.
+    schema = schema.describe(param.description);
+  }
   return schema as ZodTypeAny;
 }
 

@@ -123,6 +123,7 @@ describe('ConvertZodToFunctionDeclaration', () => {
           },
           tags: {
             type: Type.ARRAY,
+            items: {type: Type.STRING},
             description: '',
           },
           profile: {
@@ -237,6 +238,32 @@ describe('ConvertZodToFunctionDeclaration', () => {
         },
         required: ['user_id', 'error_code'],
       },
+    });
+  });
+
+  it('should handle default, record and nested array types', () => {
+    const result = ConvertZodToFunctionDeclaration(
+      'search',
+      'Search rows',
+      z.object({
+        limit: z.number().int().nullish().default(10),
+        filters: z.record(z.string(), z.any()),
+        matrix: z.array(z.array(z.number())).optional(),
+      }),
+    );
+
+    expect(result.parameters).toEqual({
+      type: Type.OBJECT,
+      properties: {
+        limit: {type: Type.INTEGER, description: ''},
+        filters: {type: Type.OBJECT, description: ''},
+        matrix: {
+          type: Type.ARRAY,
+          items: {type: Type.ARRAY, items: {type: Type.NUMBER}},
+          description: '',
+        },
+      },
+      required: ['filters'],
     });
   });
 

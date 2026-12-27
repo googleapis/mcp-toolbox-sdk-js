@@ -32,17 +32,12 @@ function hasIntegerCheck(zodType: ZodTypeAny): boolean {
 }
 
 /**
- * Safely determines the JSON Schema type enum from a Zod type object.
+ * Safely determines the JSON Schema type enum from an unwrapped Zod type object.
  *
  * @param zodType The Zod type instance to inspect.
  * @returns A value from the `Type` enum.
  */
 function getJsonSchemaTypeFromZod(zodType: ZodTypeAny): Type {
-  // Handle optional and nullable types by recursively unwrapping them
-  if (zodType instanceof z.ZodOptional || zodType instanceof z.ZodNullable) {
-    return getJsonSchemaTypeFromZod(zodType.unwrap() as ZodTypeAny);
-  }
-
   // Handle specific base types
   if (zodType instanceof z.ZodNull) {
     return Type.NULL;
@@ -62,11 +57,33 @@ function getJsonSchemaTypeFromZod(zodType: ZodTypeAny): Type {
   if (zodType instanceof z.ZodArray) {
     return Type.ARRAY;
   }
-  if (zodType instanceof z.ZodObject) {
+  if (zodType instanceof z.ZodObject || zodType instanceof z.ZodRecord) {
     return Type.OBJECT;
   }
   // Fallback for unhandled types
   return Type.TYPE_UNSPECIFIED;
+}
+
+/**
+ * Converts a Zod type into a Schema, including the item schema of arrays.
+ *
+ * @param zodType The Zod type instance to convert.
+ * @returns A Schema object for the Google Genai API.
+ */
+function getSchemaFromZod(zodType: ZodTypeAny): Schema {
+  // Handle optional, nullable and default types by recursively unwrapping them
+  if (zodType instanceof z.ZodOptional || zodType instanceof z.ZodNullable) {
+    return getSchemaFromZod(zodType.unwrap() as ZodTypeAny);
+  }
+  if (zodType instanceof z.ZodDefault) {
+    return getSchemaFromZod(zodType.removeDefault() as ZodTypeAny);
+  }
+
+  const schema: Schema = {type: getJsonSchemaTypeFromZod(zodType)};
+  if (zodType instanceof z.ZodArray) {
+    schema.items = getSchemaFromZod(zodType.element as ZodTypeAny);
+  }
+  return schema;
 }
 
 /**
@@ -102,7 +119,7 @@ export function ConvertZodToFunctionDeclaration(
 
   for (const [key, zodType] of shapeEntries) {
     properties[key] = {
-      type: getJsonSchemaTypeFromZod(zodType),
+      ...getSchemaFromZod(zodType),
       description: zodType.description || '',
     };
 

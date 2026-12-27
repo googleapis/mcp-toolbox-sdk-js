@@ -401,6 +401,24 @@ describe('createZodObjectSchemaFromParameters', () => {
     );
   });
 
+  it('should keep parameter descriptions', () => {
+    const schema = createZodSchemaFromParams([
+      {name: 'city', description: 'City name', type: 'string'},
+      {
+        name: 'limit',
+        description: 'Max rows',
+        type: 'integer',
+        required: false,
+        default: 10,
+      },
+      {name: 'undocumented', description: '', type: 'string'},
+    ]);
+
+    expect(schema.shape.city.description).toBe('City name');
+    expect(schema.shape.limit.description).toBe('Max rows');
+    expect(schema.shape.undocumented.description).toBeUndefined();
+  });
+
   it('should create a Zod object schema with an array parameter', () => {
     const params: ParameterSchema[] = [
       {

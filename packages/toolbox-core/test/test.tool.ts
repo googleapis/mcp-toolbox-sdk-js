@@ -351,6 +351,19 @@ describe('ToolboxTool', () => {
       expect(tool.boundParams).toEqual({});
     });
 
+    it('should remove bound parameters from the parameter schema', () => {
+      const boundTool = tool.bindParam('limit', 10);
+      expect(Object.keys(boundTool.getParamSchema().shape)).toEqual(['query']);
+      expect(Object.keys(tool.getParamSchema().shape)).toEqual([
+        'query',
+        'limit',
+      ]);
+
+      const fullyBoundTool = boundTool.bindParam('query', 'a query');
+      expect(fullyBoundTool.getParamSchema().shape).toEqual({});
+      expect(fullyBoundTool.boundParams).toEqual({limit: 10, query: 'a query'});
+    });
+
     it('should create a new tool with a single bound parameter using bindParam and use it in the call', async () => {
       const boundTool = tool.bindParam('limit', 20);
       expect(boundTool.boundParams).toEqual({limit: 20});

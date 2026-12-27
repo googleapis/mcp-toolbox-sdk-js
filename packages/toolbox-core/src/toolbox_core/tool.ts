@@ -111,11 +111,11 @@ export function ToolboxTool(
   // client, so only omit keys the schema actually has. zod v3 ignored absent
   // mask keys; v4 throws on them.
   const schemaKeys = new Set(Object.keys(paramSchema.shape));
-  const userParamSchema = paramSchema.omit(
-    Object.fromEntries(
-      boundKeys.filter(k => schemaKeys.has(k)).map(k => [k, true]),
-    ),
-  );
+  const keysToOmit = boundKeys.filter(k => schemaKeys.has(k));
+  const userParamSchema =
+    keysToOmit.length > 0
+      ? paramSchema.omit(Object.fromEntries(keysToOmit.map(k => [k, true])))
+      : paramSchema;
 
   const callable = async function (
     callArguments: Record<string, unknown> = {},
@@ -259,7 +259,7 @@ export function ToolboxTool(
   };
   callable.toolName = name;
   callable.description = description;
-  callable.params = paramSchema;
+  callable.params = userParamSchema;
   callable.boundParams = boundParams;
   callable.authTokenGetters = authTokenGetters;
   callable.requiredAuthnParams = requiredAuthnParams;
